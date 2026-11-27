@@ -25,6 +25,7 @@ function writeHistory(list) {
 // ---------- Windows ----------
 function createWindow() {
   mainWindow = new BrowserWindow({
+    icon: path.join(__dirname, 'icon.png'),
     width: 1050,
     height: 740,
     minWidth: 820,
@@ -48,6 +49,7 @@ function openAboutWindow() {
     return
   }
   aboutWindow = new BrowserWindow({
+    icon: path.join(__dirname, 'icon.png'),
     parent: mainWindow, // child of the main window
     modal: true, // blocks the main window until closed
     width: 420,

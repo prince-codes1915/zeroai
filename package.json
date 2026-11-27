@@ -7,14 +7,18 @@
     "start": "electron .",
     "dist": "electron-builder"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["electron", "ai-detector", "desktop-app"],
+  "author": "prince-codes1915",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prince-codes1915/zeroai.git"
+  },
   "build": {
     "appId": "com.zeroai.app",
     "productName": "ZeroAI",
-    "files": ["main.js", "preload.js", "analyzer.js", "*.html", "*.css", "renderer.js", "about.js", "package.json"],
-    "win": { "target": "nsis" },
+    "files": ["main.js", "preload.js", "analyzer.js", "*.html", "*.css", "renderer.js", "about.js", "build/icon.png", "package.json"],
+    "win": { "target": "nsis", "icon": "build/icon.ico" },
     "mac": { "target": "dmg" },
     "linux": { "target": "AppImage" }
   },
