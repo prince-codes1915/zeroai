@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>ZeroAI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <div class="logo">Zero<span>AI</span></div>
+      <p class="tag">Paste text or open a file to see how AI-like it looks.</p>
+    </div>
+    <button id="aboutBtn" class="ghost small">About</button>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="card-head">
+        <h2>Your text</h2>
+        <span id="wordCount" class="muted">0 words</span>
+      </div>
+      <textarea id="textInput" placeholder="Paste text here, drop a file onto this box, or use Open File..."></textarea>
+      <div class="row">
+        <button id="openBtn" class="ghost">Open File</button>
+        <button id="clearBtn" class="ghost">Clear</button>
+        <button id="analyzeBtn" class="primary">Analyze</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Result</h2>
+      <div id="empty" class="empty">Run an analysis to see the score.</div>
+
+      <div id="result" hidden>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 120 120" class="gauge">
+            <circle class="gauge-bg" cx="60" cy="60" r="52"></circle>
+            <circle id="gaugeFill" class="gauge-fill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="gauge-text">
+            <div id="scoreNum" class="score-num">0</div>
+            <div class="muted">% AI-like</div>
+          </div>
+        </div>
+        <div id="verdict" class="verdict"></div>
+        <p id="lowConf" class="muted center" hidden>Short text, so this result is less reliable.</p>
+
+        <div id="signals" class="signals"></div>
+
+        <div class="row">
+          <button id="exportBtn" class="ghost">Export Report</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card wide" id="flagCard" hidden>
+      <h2>Flagged phrases</h2>
+      <p class="muted">Phrases and transitions that AI text uses a lot are highlighted.</p>
+      <div id="highlighted" class="highlighted"></div>
+    </section>
+
+    <section class="card wide">
+      <div class="card-head">
+        <h2>History</h2>
+        <button id="clearHistoryBtn" class="ghost small">Clear history</button>
+      </div>
+      <ul id="historyList" class="history"></ul>
+      <p id="historyEmpty" class="muted">No scans yet.</p>
+    </section>
+  </main>
+
+  <p class="foot">ZeroAI gives a style-based estimate, not proof. Always use human judgement.</p>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
